@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://acelerandosolucoes.com.br/sitemap.xml

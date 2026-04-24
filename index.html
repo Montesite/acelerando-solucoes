@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Acelerando Soluções</title>
+  <meta name="description" content="Acelerando Soluções — especialistas em turbinas novas, reman e recondicionadas, conjuntos rotativos importados e recondicionamento para empresas em Parauapebas-PA.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Acelerando Soluções">
+  <meta name="theme-color" content="#0D0D0D">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://acelerandosolucoes.com.br/">
+  <meta property="og:title"       content="Acelerando Soluções">
+  <meta property="og:description" content="Especialistas em turbinas, motores e conjuntos rotativos. A solução certa para o coração do seu veículo.">
+  <meta property="og:image"       content="images/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Acelerando Soluções">
+  <meta name="twitter:description" content="Especialistas em turbinas, motores e conjuntos rotativos. A solução certa para o coração do seu veículo.">
+  <meta name="twitter:image"       content="images/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon"      href="images/favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--texto);
+      background: var(--branco);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+
+    :root {
+      --preto:      #0D0D0D;
+      --preto-2:    #141414;
+      --preto-3:    #1E1E1E;
+      --preto-4:    #282828;
+      --ouro:       #C9A84C;
+      --ouro-claro: #E8C96A;
+      --ouro-escuro:#A07830;
+      --ouro-grad:  linear-gradient(135deg, #C9A84C 0%, #E8C96A 50%, #A07830 100%);
+      --branco:     #FFFFFF;
+      --cinza-bg:   #F7F7F7;
+      --cinza-borda:#2E2E2E;
+      --texto:      #1A1A1A;
+      --texto-leve: #888888;
+      --ff-display: 'Bebas Neue', sans-serif;
+      --ff-corpo:   'Montserrat', sans-serif;
+      --header-h:   76px;
+      --radius:     8px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section { padding: 96px 0; }
+
+    /* ── BARRA DE PROGRESSO ── */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--ouro-grad);
+      z-index: 2001;
+      transition: width 0.08s linear;
+    }
+
+    /* ─────────────────────────────────────────
+       HEADER
+    ───────────────────────────────────────── */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--preto);
+      height: var(--header-h);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    #header.scrolled {
+      box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+      border-color: rgba(201,168,76,0.35);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo-wrap img { height: 52px; width: auto; }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--ouro);
+      transition: width 0.25s;
+    }
+    .nav-links a:hover { color: var(--ouro-claro); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--ouro);
+      color: var(--preto) !important;
+      padding: 9px 22px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.78rem !important;
+      letter-spacing: 1px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--ouro-claro) !important;
+      color: var(--preto) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--ouro);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Nav mobile */
+    #navMenu {
+      display: none;
+      position: fixed;
+      top: var(--header-h); left: 0; right: 0;
+      background: var(--preto-2);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      z-index: 999;
+    }
+    #navMenu.open { max-height: 420px; }
+    #navMenu ul { list-style: none; padding: 1rem 1.5rem 1.5rem; }
+    #navMenu ul li a {
+      display: block;
+      padding: 14px 0;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+    #navMenu ul li:last-child a { border-bottom: none; }
+    #navMenu ul li a:hover { color: var(--ouro-claro); padding-left: 8px; }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding-top: var(--header-h);
+      background:
+        linear-gradient(135deg, rgba(13,13,13,0.82) 0%, rgba(20,16,5,0.76) 55%, rgba(13,13,13,0.88) 100%),
+        url('images/bg-hero.jpg') center / cover no-repeat;
+      background-color: var(--preto);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grade geométrica de fundo */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* Brilho dourado diagonal */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 60%;
+      height: 160%;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--ouro-claro);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-badge i { font-size: 0.65rem; }
+
+    .hero-text h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(3.2rem, 6vw, 5.5rem);
+      color: var(--branco);
+      line-height: 1;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .hero-text h1 span { color: var(--ouro-claro); }
+
+    .hero-text h2 {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: rgba(255,255,255,0.65);
+      font-weight: 400;
+      line-height: 1.8;
+      max-width: 500px;
+      margin-bottom: 16px;
+    }
+
+    .hero-slogan {
+      font-style: italic;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ouro);
+      margin-bottom: 40px;
+      position: relative;
+      padding-left: 16px;
+    }
+    .hero-slogan::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 4px;
+      width: 3px;
+      height: calc(100% - 8px);
+      background: var(--ouro);
+      border-radius: 2px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 52px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--ff-corpo);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-ouro {
+      background: var(--ouro);
+      color: var(--preto);
+    }
+    .btn-ouro:hover {
+      background: var(--ouro-claro);
+      color: var(--preto);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+    }
+
+    .btn-outline-ouro {
+      background: transparent;
+      color: var(--ouro-claro);
+      border: 2px solid rgba(201,168,76,0.5);
+    }
+    .btn-outline-ouro:hover {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--ouro);
+      color: var(--ouro-claro);
+      transform: translateY(-2px);
+    }
+
+    .btn-preto {
+      background: var(--preto);
+      color: var(--branco);
+    }
+    .btn-preto:hover {
+      background: var(--preto-3);
+      transform: translateY(-2px);
+    }
+
+    .btn-ouro-solido {
+      background: var(--ouro);
+      color: var(--preto);
+    }
+    .btn-ouro-solido:hover {
+      background: var(--ouro-claro);
+      color: var(--preto);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201,168,76,0.4);
+    }
+
+    /* Stats hero */
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+    }
+    .hero-stat {
+      flex: 1;
+      padding-right: 24px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat:last-child { border-right: none; padding-right: 0; padding-left: 24px; }
+    .hero-stat:first-child { padding-left: 0; }
+    .hero-stat strong {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 2.4rem;
+      letter-spacing: 1px;
+      color: var(--ouro-claro);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat span { font-size: 0.75rem; color: rgba(255,255,255,0.5); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* Hero visual */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      max-width: 420px;
+      width: 100%;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--ouro-grad);
+    }
+    .hero-card-logo {
+      width: 200px;
+      margin: 0 auto 28px;
+      filter: drop-shadow(0 4px 16px rgba(201,168,76,0.3));
+    }
+    .hero-card-divider {
+      width: 48px; height: 2px;
+      background: var(--ouro-grad);
+      margin: 0 auto 28px;
+      border-radius: 2px;
+    }
+    .hero-card-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-card-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .hero-card-item i {
+      color: var(--ouro);
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .hero-card-item span {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-align: left;
+    }
+
+    /* ─────────────────────────────────────────
+       MARQUEE STRIP
+    ───────────────────────────────────────── */
+    .marquee-strip {
+      background: var(--ouro);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      color: var(--preto);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 0 40px;
+    }
+    .marquee-sep {
+      margin-left: 40px;
+      color: rgba(13,13,13,0.35);
+      font-size: 0.5rem;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION HELPERS
+    ───────────────────────────────────────── */
+    .section-tag {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 12px;
+      color: var(--ouro);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      position: relative;
+      padding: 0 24px;
+    }
+    .section-tag::before,
+    .section-tag::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 14px; height: 1px;
+      background: var(--ouro);
+    }
+    .section-tag::before { right: 100%; transform: translateX(16px); }
+    .section-tag::after  { left:  100%; transform: translateX(-16px); }
+
+    .section-tag.tag-left {
+      margin: 0 0 12px;
+      padding: 0 24px 0 0;
+    }
+    .section-tag.tag-left::before { display: none; }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .section-title.left { text-align: left; }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--texto-leve);
+      max-width: 600px;
+      margin: 0 auto 56px;
+      text-align: center;
+      line-height: 1.75;
+    }
+
+    /* Gold underline */
+    .gold-line {
+      width: 48px; height: 3px;
+      background: var(--ouro-grad);
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+    .gold-line.center { margin: 0 auto 24px; }
+
+    /* ─────────────────────────────────────────
+       SOBRE
+    ───────────────────────────────────────── */
+    #sobre {
+      background:
+        linear-gradient(rgba(14,14,14,0.86), rgba(14,14,14,0.86)),
+        url('images/bg-sobre.jpg') center / cover no-repeat;
+      background-color: var(--preto-2);
+      background-attachment: fixed;
+      color: var(--branco);
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-text .section-tag { margin: 0 0 12px; padding: 0 24px 0 0; }
+    .sobre-text .section-tag::before { display: none; }
+    .sobre-text .section-title { text-align: left; color: var(--branco); }
+
+    .sobre-text p {
+      color: rgba(255,255,255,0.65);
+      line-height: 1.85;
+      margin-bottom: 20px;
+      font-size: 0.97rem;
+    }
+    .sobre-text p strong { color: var(--ouro-claro); font-weight: 600; }
+
+    .sobre-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .sobre-stat-box {
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 10px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .sobre-stat-box strong {
+      display: block;
+      font-family: var(--ff-display);
+      font-size: 2.6rem;
+      letter-spacing: 1px;
+      color: var(--ouro-claro);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .sobre-stat-box span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Visual sobre */
+    .sobre-visual {
+      position: relative;
+    }
+    .sobre-visual-box {
+      background: var(--preto-3);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sobre-visual-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--ouro-grad);
+    }
+    .sobre-visual-box::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+    .sobre-logo {
+      width: 160px;
+      margin: 0 auto 28px;
+      filter: drop-shadow(0 0 24px rgba(201,168,76,0.25));
+    }
+    .sobre-valores-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sobre-valor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .sobre-valor-item i {
+      color: var(--ouro);
+      margin-top: 3px;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .sobre-valor-item span {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      font-weight: 500;
+    }
+    .sobre-valor-item strong {
+      color: var(--ouro-claro);
+      font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────
+       MVV
+    ───────────────────────────────────────── */
+    #valores {
+      background:
+        linear-gradient(rgba(247,247,247,0.91), rgba(247,247,247,0.91)),
+        url('images/bg-valores.jpg') center / cover no-repeat;
+      background-color: var(--cinza-bg);
+      background-attachment: fixed;
+    }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .mvv-card {
+      background: var(--branco);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 12px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .mvv-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    }
+    .mvv-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--ouro-grad);
+    }
+    .mvv-icon {
+      width: 52px; height: 52px;
+      background: rgba(201,168,76,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .mvv-icon i { font-size: 1.3rem; color: var(--ouro); }
+    .mvv-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: var(--preto);
+      margin-bottom: 12px;
+    }
+    .mvv-card p {
+      font-size: 0.9rem;
+      color: var(--texto-leve);
+      line-height: 1.75;
+    }
+
+    /* Valores list */
+    .valores-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .valores-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--texto-leve);
+      line-height: 1.5;
+    }
+    .valores-list li i {
+      color: var(--ouro);
+      font-size: 0.7rem;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       PRODUTOS & SERVIÇOS
+    ───────────────────────────────────────── */
+    #produtos {
+      background:
+        linear-gradient(rgba(13,13,13,0.89), rgba(13,13,13,0.89)),
+        url('images/bg-produtos.jpg') center / cover no-repeat;
+      background-color: var(--preto);
+      background-attachment: fixed;
+    }
+
+    .produtos-header .section-title { color: var(--branco); }
+    .produtos-header .section-desc  { color: rgba(255,255,255,0.55); }
+
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .produto-card {
+      background: var(--preto-3);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .produto-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.1);
+    }
+    .produto-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0;
+      background: linear-gradient(180deg, transparent, rgba(201,168,76,0.04));
+      transition: height 0.3s;
+    }
+    .produto-card:hover::after { height: 100%; }
+    .produto-num {
+      font-family: var(--ff-display);
+      font-size: 3.5rem;
+      letter-spacing: 1px;
+      color: rgba(201,168,76,0.1);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .produto-icon {
+      width: 56px; height: 56px;
+      background: rgba(201,168,76,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .produto-icon i { font-size: 1.5rem; color: var(--ouro); }
+    .produto-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      color: var(--branco);
+      margin-bottom: 10px;
+    }
+    .produto-card p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+    .produto-badge {
+      display: inline-block;
+      margin-top: 16px;
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--ouro-claro);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* CTA central */
+    .produtos-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ─────────────────────────────────────────
+       DEPOIMENTOS
+    ───────────────────────────────────────── */
+    #depoimentos {
+      background:
+        linear-gradient(rgba(247,247,247,0.90), rgba(247,247,247,0.90)),
+        url('images/bg-depo.jpg') center / cover no-repeat;
+      background-color: var(--cinza-bg);
+      background-attachment: fixed;
+    }
+
+    /* ── Carousel ── */
+    .depo-carousel {
+      position: relative;
+      overflow: hidden;
+    }
+    .depo-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+    .depo-track .depo-card {
+      flex: 0 0 calc(33.333% - 16px);
+    }
+    .depo-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .depo-arrow {
+      background: var(--ouro);
+      color: var(--preto);
+      border: none;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .depo-arrow:hover { background: var(--ouro-claro); transform: scale(1.08); }
+    .depo-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .depo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.30);
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: background 0.3s, width 0.3s, border-radius 0.3s;
+    }
+    .depo-dot.active {
+      background: var(--ouro);
+      width: 24px;
+      border-radius: 4px;
+    }
+    .depo-card {
+      background: var(--branco);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 12px;
+      padding: 32px 28px;
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .depo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+    .depo-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+    .depo-stars i { color: var(--ouro); font-size: 0.85rem; }
+    .depo-text {
+      font-size: 0.92rem;
+      color: var(--texto-leve);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .depo-text::before { content: '"'; }
+    .depo-text::after  { content: '"'; }
+    .depo-autor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .depo-avatar {
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      color: var(--ouro);
+      flex-shrink: 0;
+    }
+    .depo-nome {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto);
+    }
+    .depo-label {
+      font-size: 0.72rem;
+      color: var(--texto-leve);
+      margin-top: 2px;
+    }
+
+    /* ─────────────────────────────────────────
+       CONTATO
+    ───────────────────────────────────────── */
+    #contato {
+      background:
+        linear-gradient(rgba(14,14,14,0.87), rgba(14,14,14,0.87)),
+        url('images/bg-contato.jpg') center / cover no-repeat;
+      background-color: var(--preto-2);
+      background-attachment: fixed;
+      color: var(--branco);
+    }
+
+    .contato-header .section-title { color: var(--branco); }
+    .contato-header .section-desc  { color: rgba(255,255,255,0.5); }
+
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contato-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .contato-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .contato-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contato-icon i { color: var(--ouro); font-size: 1rem; }
+    .contato-item-txt label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ouro);
+      margin-bottom: 4px;
+    }
+    .contato-item-txt span,
+    .contato-item-txt a {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .contato-item-txt a:hover { color: var(--ouro-claro); }
+
+    .contato-social {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .social-btn {
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ouro);
+      font-size: 1.1rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .social-btn:hover {
+      background: rgba(201,168,76,0.2);
+      border-color: rgba(201,168,76,0.4);
+    }
+
+    .contato-btn-wrap {
+      margin-top: 32px;
+    }
+
+    /* Mapa */
+    .mapa-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    .mapa-wrap iframe {
+      display: block;
+      width: 100%;
+      height: 400px;
+      border: none;
+    }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    #footer {
+      background: var(--preto);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 56px 0 0;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+    .footer-brand img { height: 64px; margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+    .footer-brand p strong { color: var(--ouro); }
+    .footer-col h4 {
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      color: var(--ouro);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--ouro-claro); }
+    .footer-col ul li i { width: 16px; margin-right: 6px; color: var(--ouro); font-size: 0.8rem; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom span { color: var(--ouro); }
+
+    /* ─────────────────────────────────────────
+       WHATSAPP FLOAT
+    ───────────────────────────────────────── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 56px; height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.6rem;
+      z-index: 900;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    }
+    .whatsapp-float:hover {
+      background: #1DAA56;
+    }
+
+    /* ─────────────────────────────────────────
+       SCROLL TOP
+    ───────────────────────────────────────── */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ouro);
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, background 0.2s;
+      z-index: 899;
+    }
+    .scroll-top.visible { opacity: 1; pointer-events: auto; }
+    .scroll-top:hover { background: rgba(201,168,76,0.25); }
+
+    /* ─────────────────────────────────────────
+       FADE IN ANIMATIONS
+    ───────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .fade-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-left.visible { opacity: 1; transform: translateX(0); }
+
+    .fade-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    /* ── Hero imagem ── */
+    .hero-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.25);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    .hero-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--ouro-grad);
+      z-index: 1;
+    }
+    .hero-img-wrap img { width: 100%; display: block; }
+
+    /* ── Produto card com imagem ── */
+    .produto-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .produto-card.has-img { padding: 0; }
+    .produto-card.has-img .produto-img { border-radius: 10px 10px 0 0; margin-bottom: 0; }
+    .produto-card.has-img .produto-content { padding: 28px; }
+
+    /* ── Promo banner ── */
+    .promo-banner-wrap {
+      margin-top: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.2);
+      position: relative;
+    }
+    .promo-banner-wrap img {
+      width: 100%;
+      display: block;
+      max-height: 480px;
+      object-fit: cover;
+      object-position: center;
+    }
+    .promo-banner-cta {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+    }
+
+    /* ── Seção vídeos ── */
+    #videos {
+      background:
+        linear-gradient(rgba(13,13,13,0.92), rgba(13,13,13,0.92)),
+        url('images/bg-videos.jpg') center / cover no-repeat;
+      background-color: var(--preto);
+      background-attachment: fixed;
+    }
+    .videos-header .section-title { color: var(--branco); }
+    .videos-header .section-desc  { color: rgba(255,255,255,0.5); }
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .video-card {
+      background: var(--preto-3);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .video-card:hover { border-color: rgba(201,168,76,0.35); }
+    .video-card video {
+      width: 100%;
+      display: block;
+      max-height: 380px;
+      object-fit: cover;
+      background: var(--preto-2);
+    }
+    .video-label {
+      padding: 14px 20px;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .video-label i { color: var(--ouro); font-size: 0.85rem; }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVIDADE
+    ══════════════════════════════════════════ */
+
+    /* Tablet largo — até 1280px */
+    @media (max-width: 1280px) {
+      .hero-inner { gap: 56px; }
+      .sobre-grid { gap: 56px; }
+    }
+
+    /* Tablet — até 1024px */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #navMenu   { display: block; }
+
+      /* Hero */
+      .hero-inner   { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-text h2 { max-width: 100%; text-align: center; }
+      .hero-slogan  { text-align: center; overflow-wrap: break-word; word-break: break-word; }
+      .hero-slogan::before { display: none; }
+      .hero-btns    { justify-content: center; }
+      .hero-badge   { margin: 0 auto 24px; }
+      .hero-visual  { order: -1; max-width: 520px; margin: 0 auto; width: 100%; }
+
+      /* Sobre */
+      .sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+      .sobre-text .section-tag   { margin: 0 auto 12px; padding: 0 24px; }
+      .sobre-text .section-tag::before { display: block; }
+      .sobre-text .section-title { text-align: center; }
+      .sobre-text p  { text-align: center; }
+      .sobre-stats   { max-width: 420px; margin: 32px auto 0; }
+      .sobre-visual  { max-width: 460px; margin: 0 auto; }
+      .gold-line     { margin: 0 auto 24px; }
+
+      /* Grids — 2 colunas no tablet */
+      .mvv-grid      { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .depo-track .depo-card { flex: 0 0 calc(50% - 12px); }
+      .videos-grid   { grid-template-columns: repeat(2, 1fr); }
+
+      /* Contato */
+      .contato-grid  { grid-template-columns: 1fr; gap: 40px; }
+
+      /* Footer */
+      .footer-inner  { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    /* Tablet portrait — até 768px */
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+
+      /* Hero stats em coluna */
+      .hero-stats { flex-direction: column; gap: 14px; border-top: none; padding-top: 24px; }
+      .hero-stat  { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 0 0 14px 0 !important; text-align: center; }
+      .hero-stat:last-child { border-bottom: none; padding-bottom: 0 !important; }
+
+      /* Sobre stats */
+      .sobre-stats { grid-template-columns: repeat(2, 1fr); }
+
+      /* Grids — 1 coluna no mobile */
+      .mvv-grid      { grid-template-columns: 1fr; gap: 14px; }
+      .produtos-grid { grid-template-columns: 1fr; gap: 14px; }
+      .depo-track .depo-card { flex: 0 0 calc(100% - 0px); }
+      .depo-track { gap: 16px; }
+      .videos-grid   { grid-template-columns: 1fr; }
+
+      /* Footer */
+      .footer-inner  { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; gap: 6px; }
+
+      /* Mapa menor */
+      .mapa-wrap iframe { height: 300px; }
+    }
+
+    /* Mobile grande — até 599px */
+    @media (max-width: 599px) {
+      section     { padding: 56px 0; }
+      .container  { padding: 0 1.25rem; }
+
+      /* Hero */
+      .hero-text h1 { font-size: clamp(2.4rem, 10vw, 3rem); }
+      .hero-btns    { flex-direction: column; align-items: stretch; }
+      .hero-btns .btn { width: 100%; justify-content: center; min-height: 48px; }
+      .hero-visual  { max-width: 100%; }
+
+      /* Sobre */
+      .sobre-stats  { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+      /* Promo banner */
+      .promo-banner-wrap img { max-height: 220px; object-position: left center; }
+      .promo-banner-cta { bottom: 10px; right: 10px; }
+      .promo-banner-cta .btn { font-size: 0.78rem; padding: 0.6rem 1rem; }
+
+      /* Footer */
+      .footer-brand p { max-width: 100%; }
+      .section-desc   { font-size: 0.93rem; }
+    }
+
+    /* Mobile padrão — até 480px */
+    @media (max-width: 480px) {
+      section     { padding: 48px 0; }
+      .container  { padding: 0 1rem; }
+
+      /* Hero */
+      .hero-text h1  { font-size: 2rem; letter-spacing: 0.5px; }
+      .hero-slogan   { font-size: 0.88rem; }
+      .hero-badge    { font-size: 0.65rem; letter-spacing: 1.5px; }
+
+      /* Produto cards */
+      .produto-card.has-img .produto-content { padding: 18px; }
+      .produto-img   { height: 170px; }
+
+      /* Sobre */
+      .sobre-stats   { grid-template-columns: repeat(2, 1fr); }
+      .sobre-visual-box { padding: 32px 20px; }
+
+      /* MVV / Cards */
+      .mvv-card      { padding: 28px 20px; }
+      .produto-card  { padding: 24px 18px; }
+      .depo-card     { padding: 24px 20px; }
+
+      /* Contato */
+      .contato-form-box { padding: 24px 16px; }
+      .contato-btn-wrap .btn { width: 100%; justify-content: center; min-height: 48px; }
+
+      /* Logo e botões flutuantes */
+      .logo-wrap img  { height: 44px; }
+      .whatsapp-float { bottom: 20px; right: 20px; width: 52px; height: 52px; font-size: 1.45rem; }
+      .scroll-top     { bottom: 20px; left: 20px; }
+
+      /* Footer */
+      .footer-brand img { height: 56px; }
+      .footer-col h4    { font-size: 0.95rem; }
+
+      /* Mapa */
+      .mapa-wrap iframe { height: 260px; }
+
+      /* Nav mobile link area de toque */
+      #navMenu ul li a { min-height: 48px; display: flex; align-items: center; }
+    }
+
+    /* Mobile pequeno — até 375px */
+    @media (max-width: 375px) {
+      .hero-text h1  { font-size: 1.85rem; }
+      .hero-badge    { font-size: 0.6rem; letter-spacing: 1px; padding: 5px 10px; }
+      .sobre-stats   { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Mobile muito pequeno — até 360px */
+    @media (max-width: 360px) {
+      .container   { padding: 0 0.875rem; }
+      section      { padding: 40px 0; }
+      .hero-text h1 { font-size: 1.75rem; }
+      .logo-wrap img { height: 40px; }
+      .mvv-card    { padding: 24px 16px; }
+    }
+
+    /* iOS safe area */
+    @supports (padding-top: env(safe-area-inset-top)) {
+      #header {
+        padding-top: env(safe-area-inset-top);
+        height: calc(var(--header-h) + env(safe-area-inset-top));
+      }
+      .header-inner { height: var(--header-h); }
+      #navMenu { top: calc(var(--header-h) + env(safe-area-inset-top)); }
+      #hero    { padding-top: calc(var(--header-h) + env(safe-area-inset-top)); }
+    }
+
+    /* Landscape mobile */
+    @media (max-height: 500px) and (orientation: landscape) {
+      #hero      { min-height: auto; padding-bottom: 40px; }
+      .hero-stats { display: none; }
+      section    { padding: 40px 0; }
+    }
+
+    /* Desabilita parallax no mobile — iOS não suporta background-attachment: fixed */
+    @media (max-width: 1024px) {
+      #hero, #sobre, #valores, #produtos, #depoimentos, #contato, #videos {
+        background-attachment: scroll;
+      }
+    }
+
+    /* ── Typewriter cursor ── */
+    #heroH2::after {
+      content: '|';
+      color: var(--ouro);
+      animation: blink 0.75s step-end infinite;
+      margin-left: 2px;
+    }
+    #heroH2.tw-done::after { display: none; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── Shimmer em títulos ── */
+    @keyframes shimmerGold {
+      0%   { background-position: -200% center; }
+      100% { background-position:  200% center; }
+    }
+    .section-title.shimmer-active {
+      background: linear-gradient(90deg, var(--ouro-escuro) 20%, var(--ouro-claro) 50%, var(--ouro-escuro) 80%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerGold 2s linear;
+    }
+
+    /* ── Tilt card ── */
+    .tilt-card { transform-style: preserve-3d; will-change: transform; }
+
+    /* ── Scrollspy — link ativo no menu ── */
+    .nav-links a.nav-active {
+      color: var(--ouro-claro);
+    }
+    .nav-links a.nav-active::after {
+      width: 100%;
+    }
+
+    /* ── Banner LGPD ── */
+    #lgpd-banner {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 1500;
+      background: var(--preto);
+      border-top: 2px solid rgba(201,168,76,0.35);
+      padding: 20px 0;
+      transform: translateY(100%);
+      transition: transform 0.45s cubic-bezier(0.22,1,0.36,1);
+      box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+    }
+    #lgpd-banner.show { transform: translateY(0); }
+
+    .lgpd-inner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .lgpd-icon {
+      color: var(--ouro);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .lgpd-text {
+      flex: 1;
+      min-width: 220px;
+    }
+    .lgpd-text p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .lgpd-text a {
+      color: var(--ouro-claro);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .lgpd-text a:hover { color: var(--ouro); }
+    .lgpd-btns {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .lgpd-aceitar {
+      background: var(--ouro);
+      color: var(--preto);
+      border: none;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      font-family: var(--ff-corpo);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .lgpd-aceitar:hover { background: var(--ouro-claro); }
+    .lgpd-recusar {
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-family: var(--ff-corpo);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .lgpd-recusar:hover {
+      border-color: rgba(255,255,255,0.4);
+      color: rgba(255,255,255,0.75);
+    }
+
+    @media (max-width: 599px) {
+      .lgpd-inner  { gap: 16px; }
+      .lgpd-btns   { width: 100%; }
+      .lgpd-aceitar,
+      .lgpd-recusar { flex: 1; justify-content: center; min-height: 44px; }
+    }
+
+    /* Reduz animações em prefer-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .fade-left, .fade-right { opacity: 1; transform: none; transition: none; }
+      .marquee-track { animation: none; }
+      #heroH2::after { display: none; }
+      .section-title.shimmer-active { background: none; -webkit-text-fill-color: inherit; animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso de scroll -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ══════ HEADER ══════ -->
+  <header id="header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="logo-wrap" aria-label="Acelerando Soluções — página inicial">
+        <img src="images/logo.png" alt="Acelerando Soluções">
+      </a>
+      <nav role="navigation" aria-label="Menu principal">
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#valores">MVV</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#videos">Vídeos</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li>
+            <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="nav-cta">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAV MOBILE -->
+  <nav id="navMenu" aria-label="Menu mobile" aria-hidden="true">
+    <ul>
+      <li><a href="#sobre"       class="nav-mob-link">Sobre</a></li>
+      <li><a href="#valores"     class="nav-mob-link">Missão, Visão e Valores</a></li>
+      <li><a href="#produtos"    class="nav-mob-link">Produtos e Serviços</a></li>
+      <li><a href="#videos"      class="nav-mob-link">Vídeos</a></li>
+      <li><a href="#depoimentos" class="nav-mob-link">Depoimentos</a></li>
+      <li><a href="#contato"     class="nav-mob-link">Contato</a></li>
+      <li>
+        <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="nav-mob-link" style="color:var(--ouro-claro)">
+          <i class="fa-brands fa-whatsapp"></i> Falar pelo WhatsApp
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- ══════ HERO ══════ -->
+  <section id="hero" aria-label="Apresentação">
+    <canvas id="heroCanvas" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:0;width:100%;height:100%"></canvas>
+    <div class="container hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fa-solid fa-bolt"></i>
+          Especialistas em turbinas e motores
+        </div>
+        <h1>Acelerando<br><span>Soluções</span></h1>
+        <h2 id="heroH2" data-text="Peças de alta qualidade para motores e sistemas de turbina. Desempenho, durabilidade e confiança para manter seu veículo sempre no ponto."></h2>
+        <p class="hero-slogan">"A solução certa para o coração do seu veículo."</p>
+        <div class="hero-btns">
+          <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+            <i class="fa-brands fa-whatsapp"></i> Fale conosco
+          </a>
+          <a href="#produtos" class="btn btn-outline-ouro">
+            Nossos produtos <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong class="counter" data-target="3" data-suffix="+">0+</strong>
+            <span>Linhas de produto</span>
+          </div>
+          <div class="hero-stat">
+            <strong class="counter" data-target="100" data-suffix="%">0%</strong>
+            <span>Qualidade garantida</span>
+          </div>
+          <div class="hero-stat">
+            <strong><i class="fa-solid fa-shield-halved" style="font-size:1.6rem"></i></strong>
+            <span>Garantia & Confiança</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img
+            src="images/conjunto_rotativo_de_turbina_de_alta_performance_desenvolvido_para_entregar_maxima_eficiencia_durabi..png"
+            alt="Conjunto rotativo de turbina de alta performance — Acelerando Soluções"
+            loading="eager">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Turbinas Novas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Turbinas Reman <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Turbinas Recondicionadas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Conjunto Rotativo Importado <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Recondicionamento <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Alta Qualidade <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Entrega Ágil <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Turbinas Novas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Turbinas Reman <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Turbinas Recondicionadas <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Conjunto Rotativo Importado <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Recondicionamento <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Alta Qualidade <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Entrega Ágil <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ══════ SOBRE ══════ -->
+  <section id="sobre" aria-labelledby="sobre-titulo">
+    <div class="container">
+      <div class="sobre-grid">
+
+        <div class="sobre-text fade-left">
+          <span class="section-tag">Quem somos</span>
+          <h2 class="section-title left" id="sobre-titulo">Nossa história</h2>
+          <div class="gold-line"></div>
+          <p>A <strong>Acelerando Soluções</strong> nasceu da necessidade real do mercado: a dificuldade de encontrar peças de qualidade para motores e turbinas com agilidade e confiança.</p>
+          <p>Percebendo que muitos mecânicos e oficinas perdiam tempo — e dinheiro — por falta de peças confiáveis ou entrega demorada, surgiu a ideia de criar uma empresa focada em resolver esse problema de forma rápida e eficiente.</p>
+          <p>Hoje, atuamos com foco em <strong>motores, turbinas e conjuntos rotativos</strong>, ajudando profissionais do setor a manter seus serviços em dia, com mais segurança, desempenho e confiança.</p>
+
+          <div class="sobre-stats">
+            <div class="sobre-stat-box">
+              <strong>3+</strong>
+              <span>Linhas de produto</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong>100%</strong>
+              <span>Compromisso</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong><i class="fa-solid fa-star" style="font-size:1.8rem"></i></strong>
+              <span>Qualidade</span>
+            </div>
+            <div class="sobre-stat-box">
+              <strong><i class="fa-solid fa-handshake" style="font-size:1.8rem"></i></strong>
+              <span>Confiança</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sobre-visual fade-right">
+          <div class="sobre-visual-box">
+            <img class="sobre-logo" src="images/logo.png" alt="Acelerando Soluções">
+            <div class="sobre-valores-list">
+              <div class="sobre-valor-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Qualidade técnica</strong> — produtos confiáveis e de alto desempenho</span>
+              </div>
+              <div class="sobre-valor-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Agilidade</strong> — rapidez no atendimento e entrega de soluções</span>
+              </div>
+              <div class="sobre-valor-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Confiança</strong> — relações sólidas com clientes e parceiros</span>
+              </div>
+              <div class="sobre-valor-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Especialização</strong> — foco em motores, turbinas e conjuntos rotativos</span>
+              </div>
+              <div class="sobre-valor-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span><strong>Transparência</strong> — clareza em todas as negociações</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ MISSÃO, VISÃO E VALORES ══════ -->
+  <section id="valores" aria-labelledby="valores-titulo">
+    <div class="container">
+      <span class="section-tag">Nossa essência</span>
+      <h2 class="section-title" id="valores-titulo">Missão, Visão e Valores</h2>
+      <p class="section-desc">Os pilares que guiam cada decisão e cada entrega da Acelerando Soluções.</p>
+
+      <div class="mvv-grid">
+
+        <div class="mvv-card fade-up">
+          <div class="mvv-icon"><i class="fa-solid fa-rocket"></i></div>
+          <h3>Missão</h3>
+          <p>Fornecer peças e soluções de alta qualidade para motores e sistemas de turbina, garantindo desempenho, durabilidade e confiança para nossos clientes.</p>
+        </div>
+
+        <div class="mvv-card fade-up" style="transition-delay:0.1s">
+          <div class="mvv-icon"><i class="fa-solid fa-bullseye"></i></div>
+          <h3>Visão</h3>
+          <p>Ser referência no mercado de autopeças especializadas em motores e turbinas, reconhecida pela qualidade dos produtos, agilidade no atendimento e confiança construída com nossos clientes.</p>
+        </div>
+
+        <div class="mvv-card fade-up" style="transition-delay:0.2s">
+          <div class="mvv-icon"><i class="fa-solid fa-gem"></i></div>
+          <h3>Valores</h3>
+          <ul class="valores-list">
+            <li><i class="fa-solid fa-diamond"></i> Qualidade técnica</li>
+            <li><i class="fa-solid fa-diamond"></i> Agilidade</li>
+            <li><i class="fa-solid fa-diamond"></i> Confiança</li>
+            <li><i class="fa-solid fa-diamond"></i> Compromisso com o cliente</li>
+            <li><i class="fa-solid fa-diamond"></i> Especialização</li>
+            <li><i class="fa-solid fa-diamond"></i> Transparência</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ PRODUTOS E SERVIÇOS ══════ -->
+  <section id="produtos" aria-labelledby="produtos-titulo">
+    <div class="container">
+      <div class="produtos-header">
+        <span class="section-tag">O que oferecemos</span>
+        <h2 class="section-title" id="produtos-titulo">Produtos e serviços</h2>
+        <p class="section-desc">Trabalhamos com diversas marcas para garantir mais opções, agilidade e a solução certa para cada necessidade.</p>
+      </div>
+
+      <div class="produtos-grid">
+
+        <div class="produto-card has-img fade-up">
+          <img class="produto-img"
+            src="images/turboalimentador_borgwarner_k16_codigo_70000175061.jpg"
+            alt="Turboalimentador BorgWarner K16 — turbina nova"
+            loading="lazy">
+          <div class="produto-content">
+            <div class="produto-icon"><i class="fa-solid fa-wind"></i></div>
+            <h3>Turbinas novas</h3>
+            <p>Turbinas 100% novas de alta qualidade, com garantia de fábrica e desempenho superior. A melhor escolha para quem busca durabilidade máxima.</p>
+            <span class="produto-badge">Produto</span>
+          </div>
+        </div>
+
+        <div class="produto-card has-img fade-up" style="transition-delay:0.1s">
+          <img class="produto-img"
+            src="images/se_voce_trabalha_com_motor_sabe_peca_ruim_da_prejuizo_este_conjunto_rotativo_foi_feito_para_quem_pre..jpg"
+            alt="Turbina recondicionada — conjunto rotativo de qualidade"
+            loading="lazy">
+          <div class="produto-content">
+            <div class="produto-icon"><i class="fa-solid fa-recycle"></i></div>
+            <h3>Turbinas reman e recondicionadas</h3>
+            <p>Turbinas remanufaturadas e recondicionadas com padrão técnico rigoroso, entregando performance confiável com excelente custo-benefício.</p>
+            <span class="produto-badge">Produto</span>
+          </div>
+        </div>
+
+        <div class="produto-card has-img fade-up" style="transition-delay:0.2s">
+          <img class="produto-img"
+            src="images/conjunto_rotativo_de_turbina_de_alta_performance_desenvolvido_para_entregar_maxima_eficiencia_durabi..png"
+            alt="Conjunto rotativo de turbina de alta performance importado"
+            loading="lazy">
+          <div class="produto-content">
+            <div class="produto-icon"><i class="fa-solid fa-gears"></i></div>
+            <h3>Conjunto rotativo importado</h3>
+            <p>Conjuntos rotativos importados de primeira linha, com alta precisão dimensional e resistência para as mais exigentes aplicações automotivas.</p>
+            <span class="produto-badge">Produto</span>
+          </div>
+        </div>
+
+        <div class="produto-card fade-up" style="transition-delay:0.3s; grid-column: 1 / -1; max-width: 460px; margin: 0 auto; width: 100%;">
+          <div class="produto-num">04</div>
+          <div class="produto-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3>Recondicionamento para empresas</h3>
+          <p>Serviço especializado de recondicionamento de turbinas para empresas, garantindo equipamentos em pleno funcionamento com custo reduzido e agilidade na execução.</p>
+          <span class="produto-badge">Serviço</span>
+        </div>
+
+      </div>
+
+      <!-- Banner promocional -->
+      <div class="promo-banner-wrap fade-up">
+        <img
+          src="images/_trabalhamos_com_as_melhores_marcas_do_mercado_mais_de_uma_marca_mais_opcoes_pra_voce_aqui_voce_enco..png"
+          alt="Turbina Holset — Acelerando Soluções trabalha com as melhores marcas do mercado"
+          loading="lazy">
+        <div class="promo-banner-cta">
+          <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+            <i class="fa-brands fa-whatsapp"></i> Solicitar orçamento
+          </a>
+        </div>
+      </div>
+
+      <div class="produtos-cta">
+        <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+          <i class="fa-brands fa-whatsapp"></i> Solicitar orçamento pelo WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ VÍDEOS ══════ -->
+  <section id="videos" aria-labelledby="videos-titulo">
+    <div class="container">
+      <div class="videos-header">
+        <span class="section-tag">Veja na prática</span>
+        <h2 class="section-title" id="videos-titulo">Nossos produtos em ação</h2>
+        <p class="section-desc">Conheça de perto a qualidade das peças e marcas com que trabalhamos.</p>
+      </div>
+
+      <div class="videos-grid">
+
+        <div class="video-card fade-up">
+          <video controls preload="metadata" poster="">
+            <source src="images/trabalhamos_com_marcas_como_ekstron_.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo HTML5.
+          </video>
+          <div class="video-label">
+            <i class="fa-solid fa-play-circle"></i>
+            Trabalhamos com as melhores marcas do mercado
+          </div>
+        </div>
+
+        <div class="video-card fade-up" style="transition-delay:0.1s">
+          <video controls preload="metadata" poster="">
+            <source src="images/midia_6.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo HTML5.
+          </video>
+          <div class="video-label">
+            <i class="fa-solid fa-play-circle"></i>
+            Qualidade e desempenho em cada peça
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ DEPOIMENTOS ══════ -->
+  <section id="depoimentos" aria-labelledby="depo-titulo">
+    <div class="container">
+      <span class="section-tag">O que dizem</span>
+      <h2 class="section-title" id="depo-titulo">Depoimentos de clientes</h2>
+      <p class="section-desc">A confiança dos nossos clientes é o maior reflexo da qualidade do nosso trabalho.</p>
+
+      <div class="depo-carousel" id="depoCarousel">
+        <div class="depo-track" id="depoTrack">
+
+          <!-- 1 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Excelência em atendimento, os caras são bons. Peças chegaram rápido e sem avaria.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">C</div>
+              <div>
+                <div class="depo-nome">Cliente verificado</div>
+                <div class="depo-label">Avaliação Google</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Ótimo atendimento e pontualidade na entrega. Recomendo para qualquer oficina que valorize qualidade!</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">M</div>
+              <div>
+                <div class="depo-nome">Cliente verificado</div>
+                <div class="depo-label">Avaliação Google</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Acelerando Soluções entrega o que promete. Não tive problemas com produtos deles até hoje. Primeira empresa que concede garantia real!</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">A</div>
+              <div>
+                <div class="depo-nome">Cliente verificado</div>
+                <div class="depo-label">Avaliação Google</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Trabalho com turbo há 15 anos e nunca encontrei peças com tanta confiabilidade. A Acelerando virou referência no setor para mim.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">R</div>
+              <div>
+                <div class="depo-nome">Rafael M.</div>
+                <div class="depo-label">Mecânico automotivo — São Paulo/SP</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Mantemos uma frota de 40 caminhões. Desde que passamos a comprar com a Acelerando, a taxa de parada por falha mecânica caiu significativamente.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">G</div>
+              <div>
+                <div class="depo-nome">Gestão de Frota</div>
+                <div class="depo-label">Transportadora — Goiânia/GO</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Recomendo para todos os meus colegas de profissão. Peças originais com preço justo e suporte técnico que realmente sabe o que está falando.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">J</div>
+              <div>
+                <div class="depo-nome">João P.</div>
+                <div class="depo-label">Especialista em motores — Cuiabá/MT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">A parceria com a Acelerando aumentou nossa margem e satisfação dos clientes. Peças de qualidade que chegam no prazo, toda semana.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">D</div>
+              <div>
+                <div class="depo-nome">Distribuidora TBX</div>
+                <div class="depo-label">Atacado de peças — São Paulo/SP</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Já comprei turbinas em vários lugares. Nenhum tem o nível de suporte técnico e qualidade que a Acelerando oferece. Diferença gritante.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">E</div>
+              <div>
+                <div class="depo-nome">Eduardo S.</div>
+                <div class="depo-label">Proprietário de caminhão — Rondonópolis/MT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Meu caminhão é meu sustento. Por isso não arrisquei em peça de procedência duvidosa. A garantia da Acelerando me deu a segurança que precisava.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">C</div>
+              <div>
+                <div class="depo-nome">Carlos V.</div>
+                <div class="depo-label">Motorista autônomo — Porto Velho/RO</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Fazemos pedidos toda semana e nunca tivemos uma entrega fora do prazo. Confiabilidade total. A Acelerando é nosso fornecedor preferencial há 2 anos.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">A</div>
+              <div>
+                <div class="depo-nome">Auto Peças Noroeste</div>
+                <div class="depo-label">Loja de peças — Cuiabá/MT</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Turbinas Holset e BorgWarner com garantia é raro de encontrar. A Acelerando virou nosso fornecedor principal e nossos clientes notaram a diferença.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">T</div>
+              <div>
+                <div class="depo-nome">Thiago R.</div>
+                <div class="depo-label">Mecânico especialista — Campo Grande/MS</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Mesmo em Manaus, o atendimento é impecável. As peças chegam no prazo e em perfeito estado. Logística eficiente que poucos fornecedores conseguem.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">L</div>
+              <div>
+                <div class="depo-nome">Logística Norte</div>
+                <div class="depo-label">Transportadora — Manaus/AM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 13 -->
+          <div class="depo-card">
+            <div class="depo-stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="depo-text">Implementei a Acelerando como fornecedor padrão da nossa frota e os resultados falaram por si: menos paradas não programadas e mais eficiência operacional.</p>
+            <div class="depo-autor">
+              <div class="depo-avatar">F</div>
+              <div>
+                <div class="depo-nome">Fábio A.</div>
+                <div class="depo-label">Gestor de manutenção — Brasília/DF</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /depo-track -->
+      </div><!-- /depo-carousel -->
+
+      <div class="depo-nav">
+        <button class="depo-arrow" id="depoPrev" aria-label="Anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="depo-dots" id="depoDots"></div>
+        <button class="depo-arrow" id="depoNext" aria-label="Próximo">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ CONTATO ══════ -->
+  <section id="contato" aria-labelledby="contato-titulo">
+    <div class="container">
+      <div class="contato-header">
+        <span class="section-tag">Fale conosco</span>
+        <h2 class="section-title" id="contato-titulo">Entre em contato</h2>
+        <p class="section-desc">Estamos prontos para encontrar a solução certa para o seu veículo. Fale com a gente!</p>
+      </div>
+
+      <div class="contato-grid">
+
+        <div class="contato-info fade-left">
+
+          <div class="contato-item">
+            <div class="contato-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contato-item-txt">
+              <label>Endereço</label>
+              <span>Rua Buriti, n.º 379 — Novo Brasil<br>Parauapebas — PA</span>
+            </div>
+          </div>
+
+          <div class="contato-item">
+            <div class="contato-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contato-item-txt">
+              <label>E-mail</label>
+              <a href="mailto:solucoesmateus59@gmail.com">solucoesmateus59@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contato-item">
+            <div class="contato-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="contato-item-txt">
+              <label>Horário de funcionamento</label>
+              <span>Segunda a sexta: 7h30 às 17h00<br>Sábado: 8h00 às 12h00</span>
+            </div>
+          </div>
+
+          <div class="contato-item">
+            <div class="contato-icon"><i class="fa-brands fa-instagram"></i></div>
+            <div class="contato-item-txt">
+              <label>Redes sociais</label>
+              <div class="contato-social">
+                <a href="https://www.instagram.com/turbinas.acelerando?igsh=MTdnM3V4cnVtazhncQ==" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Acelerando Soluções">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Acelerando Soluções">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contato-btn-wrap">
+            <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro-solido">
+              <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp agora
+            </a>
+          </div>
+
+        </div>
+
+        <div class="mapa-wrap fade-right">
+          <iframe
+            src="https://maps.google.com/maps?q=NOVO+BRASIL+RUA+BURITI+379+PARAUAPEBAS+PA&output=embed"
+            title="Localização Acelerando Soluções — Parauapebas PA"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Acelerando Soluções">
+          <p>Especialistas em <strong>turbinas, motores e conjuntos rotativos</strong>. A solução certa para o coração do seu veículo.</p>
+          <p style="margin-top:12px">CNPJ: 60.277.853/0001-05</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#valores">Missão e visão</a></li>
+            <li><a href="#produtos">Produtos e serviços</a></li>
+            <li><a href="#videos">Vídeos</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li>
+              <a href="mailto:solucoesmateus59@gmail.com">
+                <i class="fa-solid fa-envelope"></i>solucoesmateus59@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/turbinas.acelerando?igsh=MTdnM3V4cnVtazhncQ==" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram"></i>@turbinas.acelerando
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp"></i>Fale pelo WhatsApp
+              </a>
+            </li>
+            <li>
+              <span><i class="fa-solid fa-location-dot"></i>Parauapebas — PA</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 <span>Acelerando Soluções</span>. Todos os direitos reservados.</p>
+        <p>Desenvolvido com <span>♥</span> para o mercado automotivo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════ BANNER LGPD ══════ -->
+  <div id="lgpd-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies e privacidade">
+    <div class="container lgpd-inner">
+      <i class="fa-solid fa-shield-halved lgpd-icon" aria-hidden="true"></i>
+      <div class="lgpd-text">
+        <p>
+          Utilizamos cookies para melhorar sua experiência de navegação e analisar o tráfego do site,
+          em conformidade com a <strong style="color:rgba(255,255,255,0.85)">Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>.
+          Ao continuar navegando, você concorda com nossa
+          <a href="#" onclick="return false;">Política de Privacidade</a>.
+        </p>
+      </div>
+      <div class="lgpd-btns">
+        <button class="lgpd-aceitar" id="lgpdAceitar">Aceitar cookies</button>
+        <button class="lgpd-recusar" id="lgpdRecusar">Recusar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <!-- WhatsApp flutuante (fixo, sem animação) -->
+  <a href="https://wa.me/5594999999999"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-float"
+     aria-label="Fale conosco pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" aria-label="Voltar ao topo">
+    <i class="fa-solid fa-chevron-up"></i>
+  </button>
+
+  <script>
+    /* ── Header scrolled + progress bar ── */
+    const header      = document.getElementById('header');
+    const progressBar = document.getElementById('scrollProgress');
+    const scrollBtn   = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total    = document.body.scrollHeight - window.innerHeight;
+      progressBar.style.width = (scrolled / total * 100) + '%';
+      header.classList.toggle('scrolled', scrolled > 60);
+      scrollBtn.classList.toggle('visible', scrolled > 400);
+    }, { passive: true });
+
+    scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── Hamburger ── */
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navMenu      = document.getElementById('navMenu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburgerBtn.classList.toggle('open', open);
+      hamburgerBtn.setAttribute('aria-expanded', open);
+      navMenu.setAttribute('aria-hidden', !open);
+    });
+
+    navMenu.querySelectorAll('.nav-mob-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburgerBtn.classList.remove('open');
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+        navMenu.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    /* ── Fade in on scroll ── */
+    const fadeEls = document.querySelectorAll('.fade-up, .fade-left, .fade-right');
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          fadeObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => fadeObs.observe(el));
+
+    /* ── Scrollspy ── */
+    (function() {
+      const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+      if (!navLinks.length) return;
+
+      const sectionIds = Array.from(navLinks)
+        .map(a => a.getAttribute('href'))
+        .filter(h => h && h.startsWith('#'))
+        .map(h => h.slice(1));
+
+      const sections = sectionIds
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      function setActive() {
+        const scrollY   = window.scrollY;
+        const winH      = window.innerHeight;
+        let currentId   = sectionIds[0];
+
+        sections.forEach(sec => {
+          const top = sec.offsetTop - Math.round(winH * 0.38);
+          if (scrollY >= top) currentId = sec.id;
+        });
+
+        navLinks.forEach(a => {
+          const isActive = a.getAttribute('href') === '#' + currentId;
+          a.classList.toggle('nav-active', isActive);
+        });
+      }
+
+      window.addEventListener('scroll', setActive, { passive: true });
+      setActive();
+    })();
+
+    /* ── Banner LGPD ── */
+    (function() {
+      const banner     = document.getElementById('lgpd-banner');
+      const btnAceitar = document.getElementById('lgpdAceitar');
+      const btnRecusar = document.getElementById('lgpdRecusar');
+      if (!banner) return;
+
+      const STORAGE_KEY = 'acelerando_lgpd';
+
+      function hideBanner() {
+        banner.classList.remove('show');
+        setTimeout(() => banner.remove(), 500);
+      }
+
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        setTimeout(() => banner.classList.add('show'), 1200);
+      }
+
+      btnAceitar.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEY, 'aceito');
+        hideBanner();
+      });
+
+      btnRecusar.addEventListener('click', () => {
+        localStorage.setItem(STORAGE_KEY, 'recusado');
+        hideBanner();
+      });
+    })();
+
+    /* ── Parallax suave nos backgrounds ── */
+    (function() {
+      if (window.matchMedia('(max-width: 1024px)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const sections = [
+        { el: document.getElementById('hero'),        speed: 0.25 },
+        { el: document.getElementById('sobre'),       speed: 0.35 },
+        { el: document.getElementById('valores'),     speed: 0.30 },
+        { el: document.getElementById('produtos'),    speed: 0.35 },
+        { el: document.getElementById('videos'),      speed: 0.30 },
+        { el: document.getElementById('depoimentos'), speed: 0.30 },
+        { el: document.getElementById('contato'),     speed: 0.35 },
+      ].filter(s => s.el);
+
+      function updateParallax() {
+        sections.forEach(({ el, speed }) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * speed;
+          el.style.backgroundPositionY = `calc(50% + ${offset.toFixed(1)}px)`;
+        });
+      }
+
+      window.addEventListener('scroll', updateParallax, { passive: true });
+      window.addEventListener('resize', updateParallax, { passive: true });
+      updateParallax();
+    })();
+
+    /* ── Partículas douradas no hero ── */
+    (function() {
+      const canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W, H, particles = [];
+
+      const COLORS = ['rgba(201,168,76,', 'rgba(232,201,106,', 'rgba(160,120,48,'];
+
+      function resize() {
+        W = canvas.width  = canvas.offsetWidth;
+        H = canvas.height = canvas.offsetHeight;
+      }
+
+      function Particle() {
+        this.reset = function() {
+          this.x    = Math.random() * W;
+          this.y    = Math.random() * H;
+          this.r    = Math.random() * 2 + 0.5;
+          this.vx   = (Math.random() - 0.5) * 0.4;
+          this.vy   = -Math.random() * 0.6 - 0.2;
+          this.life = Math.random();
+          this.maxLife = Math.random() * 0.02 + 0.004;
+          this.col  = COLORS[Math.floor(Math.random() * COLORS.length)];
+        };
+        this.reset();
+        this.life = Math.random(); // start spread
+      }
+
+      function init() {
+        particles = Array.from({length: 60}, () => new Particle());
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(p => {
+          p.life += p.maxLife;
+          if (p.life >= 1) p.reset();
+          const alpha = p.life < 0.2 ? p.life / 0.2
+                      : p.life > 0.8 ? (1 - p.life) / 0.2
+                      : 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.col + (alpha * 0.7) + ')';
+          ctx.fill();
+          p.x += p.vx;
+          p.y += p.vy;
+        });
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      init();
+      draw();
+      window.addEventListener('resize', () => { resize(); }, { passive: true });
+    })();
+
+    /* ── Typewriter no hero H2 ── */
+    (function() {
+      const el = document.getElementById('heroH2');
+      if (!el) return;
+      const text = el.dataset.text || '';
+      let i = 0;
+      function type() {
+        if (i <= text.length) {
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(type, i === text.length ? 0 : 28);
+        } else {
+          el.classList.add('tw-done');
+        }
+      }
+      setTimeout(type, 600);
+    })();
+
+    /* ── Contadores animados ── */
+    (function() {
+      const counters = document.querySelectorAll('.counter');
+      if (!counters.length) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el     = e.target;
+          const target = +el.dataset.target;
+          const suffix = el.dataset.suffix || '';
+          const dur    = 1400;
+          const step   = 16;
+          const steps  = dur / step;
+          let cur = 0;
+          const tick = setInterval(() => {
+            cur += target / steps;
+            if (cur >= target) { cur = target; clearInterval(tick); }
+            el.textContent = Math.floor(cur) + suffix;
+          }, step);
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.5 });
+      counters.forEach(c => obs.observe(c));
+    })();
+
+    /* ── Shimmer em section titles ao entrar na tela ── */
+    (function() {
+      const titles = document.querySelectorAll('.section-title');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('shimmer-active');
+          obs.unobserve(e.target);
+        });
+      }, { threshold: 0.5 });
+      titles.forEach(t => obs.observe(t));
+    })();
+
+    /* ── Tilt 3D nos cards ── */
+    (function() {
+      if (window.matchMedia('(hover: none)').matches) return; // skip touch
+      const cards = document.querySelectorAll('.mvv-card, .produto-card');
+      cards.forEach(card => {
+        card.classList.add('tilt-card');
+        card.addEventListener('mousemove', e => {
+          const r   = card.getBoundingClientRect();
+          const x   = e.clientX - r.left - r.width  / 2;
+          const y   = e.clientY - r.top  - r.height / 2;
+          const rx  = (-y / r.height * 10).toFixed(2);
+          const ry  = ( x / r.width  * 10).toFixed(2);
+          card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    })();
+    /* ── Carousel de depoimentos ── */
+    (function () {
+      const track   = document.getElementById('depoTrack');
+      const dotsBox = document.getElementById('depoDots');
+      const btnPrev = document.getElementById('depoPrev');
+      const btnNext = document.getElementById('depoNext');
+      if (!track) return;
+
+      const depoCards = Array.from(track.querySelectorAll('.depo-card'));
+      let current = 0;
+      let timer;
+
+      function getVisible() {
+        if (window.innerWidth >= 1024) return 3;
+        if (window.innerWidth >= 768)  return 2;
+        return 1;
+      }
+
+      function maxIndex() { return depoCards.length - getVisible(); }
+
+      function applyTransform() {
+        const gap     = getVisible() === 1 ? 16 : 24;
+        const cardW   = depoCards[0].offsetWidth;
+        track.style.transform = `translateX(${-current * (cardW + gap)}px)`;
+      }
+
+      function buildDots() {
+        dotsBox.innerHTML = '';
+        const count = maxIndex() + 1;
+        for (let i = 0; i < count; i++) {
+          const btn = document.createElement('button');
+          btn.className = 'depo-dot' + (i === current ? ' active' : '');
+          btn.setAttribute('aria-label', 'Slide ' + (i + 1));
+          btn.addEventListener('click', () => { goTo(i); resetTimer(); });
+          dotsBox.appendChild(btn);
+        }
+      }
+
+      function updateDots() {
+        dotsBox.querySelectorAll('.depo-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === current);
+        });
+      }
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(idx, maxIndex()));
+        applyTransform();
+        updateDots();
+      }
+
+      function next() { goTo(current >= maxIndex() ? 0 : current + 1); }
+      function prev() { goTo(current <= 0 ? maxIndex() : current - 1); }
+
+      function startTimer() { timer = setInterval(next, 4000); }
+      function resetTimer() { clearInterval(timer); startTimer(); }
+
+      btnNext.addEventListener('click', () => { next(); resetTimer(); });
+      btnPrev.addEventListener('click', () => { prev(); resetTimer(); });
+
+      /* Pause on hover */
+      track.addEventListener('mouseenter', () => clearInterval(timer));
+      track.addEventListener('mouseleave', startTimer);
+
+      /* Touch swipe */
+      let touchX = 0;
+      track.addEventListener('touchstart', e => {
+        touchX = e.touches[0].clientX;
+        clearInterval(timer);
+      }, { passive: true });
+      track.addEventListener('touchend', e => {
+        const dx = touchX - e.changedTouches[0].clientX;
+        if (Math.abs(dx) > 40) dx > 0 ? next() : prev();
+        startTimer();
+      });
+
+      /* Rebuild on resize */
+      let resizeT;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeT);
+        resizeT = setTimeout(() => { buildDots(); goTo(Math.min(current, maxIndex())); }, 150);
+      });
+
+      buildDots();
+      goTo(0);
+      startTimer();
+    })();
+  </script>
+
+</body>
+</html>
