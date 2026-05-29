@@ -1615,6 +1615,46 @@
       #heroH2::after { display: none; }
       .section-title.shimmer-active { background: none; -webkit-text-fill-color: inherit; animation: none; }
     }
+
+    /* ── Hero Slider ── */
+    .hero-slider { position: relative; overflow: hidden; }
+    .hero-slide {
+      width: 100%;
+      display: block;
+      position: absolute;
+      top: 0; left: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      position: relative;
+      pointer-events: auto;
+    }
+    .hero-slider-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 2;
+    }
+    .hsdot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.45);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s, width 0.3s, border-radius 0.3s;
+    }
+    .hsdot.active {
+      background: var(--ouro);
+      width: 24px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1637,7 +1677,7 @@
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#contato">Contato</a></li>
           <li>
-            <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer" class="nav-cta">
               <i class="fa-brands fa-whatsapp"></i> WhatsApp
             </a>
           </li>
@@ -1659,7 +1699,7 @@
       <li><a href="#depoimentos" class="nav-mob-link">Depoimentos</a></li>
       <li><a href="#contato"     class="nav-mob-link">Contato</a></li>
       <li>
-        <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="nav-mob-link" style="color:var(--ouro-claro)">
+        <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer" class="nav-mob-link" style="color:var(--ouro-claro)">
           <i class="fa-brands fa-whatsapp"></i> Falar pelo WhatsApp
         </a>
       </li>
@@ -1680,7 +1720,7 @@
         <h2 id="heroH2" data-text="Peças de alta qualidade para motores e sistemas de turbina. Desempenho, durabilidade e confiança para manter seu veículo sempre no ponto."></h2>
         <p class="hero-slogan">"A solução certa para o coração do seu veículo."</p>
         <div class="hero-btns">
-          <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+          <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
             <i class="fa-brands fa-whatsapp"></i> Fale conosco
           </a>
           <a href="#produtos" class="btn btn-outline-ouro">
@@ -1704,11 +1744,17 @@
       </div>
 
       <div class="hero-visual">
-        <div class="hero-img-wrap">
-          <img
-            src="images/conjunto_rotativo_de_turbina_de_alta_performance_desenvolvido_para_entregar_maxima_eficiencia_durabi..png"
-            alt="Conjunto rotativo de turbina de alta performance — Acelerando Soluções"
-            loading="eager">
+        <div class="hero-img-wrap hero-slider" id="heroSlider">
+          <img src="images/hero-slide-conjunto-rotativo.jpg"
+               alt="Conjunto rotativo de turbina — Acelerando Soluções"
+               class="hero-slide active" loading="eager">
+          <img src="images/hero-slide-turbo-compressor.jpg"
+               alt="Turbo Compressor — Acelerando Soluções"
+               class="hero-slide" loading="lazy">
+          <div class="hero-slider-dots" aria-hidden="true">
+            <button class="hsdot active" data-idx="0"></button>
+            <button class="hsdot" data-idx="1"></button>
+          </div>
         </div>
       </div>
 
@@ -1851,8 +1897,8 @@
 
         <div class="produto-card has-img fade-up">
           <img class="produto-img"
-            src="images/turboalimentador_borgwarner_k16_codigo_70000175061.jpg"
-            alt="Turboalimentador BorgWarner K16 — turbina nova"
+            src="images/hero-slide-turbo-compressor.jpg"
+            alt="Turbo Compressor — turbina nova Acelerando Soluções"
             loading="lazy">
           <div class="produto-content">
             <div class="produto-icon"><i class="fa-solid fa-wind"></i></div>
@@ -1877,8 +1923,8 @@
 
         <div class="produto-card has-img fade-up" style="transition-delay:0.2s">
           <img class="produto-img"
-            src="images/conjunto_rotativo_de_turbina_de_alta_performance_desenvolvido_para_entregar_maxima_eficiencia_durabi..png"
-            alt="Conjunto rotativo de turbina de alta performance importado"
+            src="images/hero-slide-conjunto-rotativo.jpg"
+            alt="Conjunto rotativo de turbina de alta performance — Acelerando Soluções"
             loading="lazy">
           <div class="produto-content">
             <div class="produto-icon"><i class="fa-solid fa-gears"></i></div>
@@ -1905,14 +1951,14 @@
           alt="Turbina Holset — Acelerando Soluções trabalha com as melhores marcas do mercado"
           loading="lazy">
         <div class="promo-banner-cta">
-          <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+          <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
             <i class="fa-brands fa-whatsapp"></i> Solicitar orçamento
           </a>
         </div>
       </div>
 
       <div class="produtos-cta">
-        <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
+        <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer" class="btn btn-ouro">
           <i class="fa-brands fa-whatsapp"></i> Solicitar orçamento pelo WhatsApp
         </a>
       </div>
@@ -2227,7 +2273,7 @@
             <div class="contato-icon"><i class="fa-solid fa-envelope"></i></div>
             <div class="contato-item-txt">
               <label>E-mail</label>
-              <a href="mailto:solucoesmateus59@gmail.com">solucoesmateus59@gmail.com</a>
+              <a href="mailto:acelerandosolucoes@gmail.com">acelerandosolucoes@gmail.com</a>
             </div>
           </div>
 
@@ -2247,7 +2293,7 @@
                 <a href="https://www.instagram.com/turbinas.acelerando?igsh=MTdnM3V4cnVtazhncQ==" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram Acelerando Soluções">
                   <i class="fa-brands fa-instagram"></i>
                 </a>
-                <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Acelerando Soluções">
+                <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Acelerando Soluções">
                   <i class="fa-brands fa-whatsapp"></i>
                 </a>
               </div>
@@ -2255,7 +2301,7 @@
           </div>
 
           <div class="contato-btn-wrap">
-            <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer" class="btn btn-ouro-solido">
+            <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer" class="btn btn-ouro-solido">
               <i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp agora
             </a>
           </div>
@@ -2303,8 +2349,8 @@
           <h4>Contato</h4>
           <ul>
             <li>
-              <a href="mailto:solucoesmateus59@gmail.com">
-                <i class="fa-solid fa-envelope"></i>solucoesmateus59@gmail.com
+              <a href="mailto:acelerandosolucoes@gmail.com">
+                <i class="fa-solid fa-envelope"></i>acelerandosolucoes@gmail.com
               </a>
             </li>
             <li>
@@ -2313,7 +2359,7 @@
               </a>
             </li>
             <li>
-              <a href="https://wa.me/5594999999999" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/5594991497828" target="_blank" rel="noopener noreferrer">
                 <i class="fa-brands fa-whatsapp"></i>Fale pelo WhatsApp
               </a>
             </li>
@@ -2356,7 +2402,7 @@
   <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
 
   <!-- WhatsApp flutuante (fixo, sem animação) -->
-  <a href="https://wa.me/5594999999999"
+  <a href="https://wa.me/5594991497828"
      target="_blank"
      rel="noopener noreferrer"
      class="whatsapp-float"
@@ -2641,6 +2687,33 @@
         });
       });
     })();
+    /* ── Hero Slider ── */
+    (function() {
+      const slider = document.getElementById('heroSlider');
+      if (!slider) return;
+      const slides = slider.querySelectorAll('.hero-slide');
+      const dots   = slider.querySelectorAll('.hsdot');
+      let cur = 0, timer;
+
+      function goTo(idx) {
+        slides[cur].classList.remove('active');
+        dots[cur].classList.remove('active');
+        cur = idx % slides.length;
+        slides[cur].classList.add('active');
+        dots[cur].classList.add('active');
+      }
+
+      function next() { goTo(cur + 1); }
+
+      dots.forEach(d => d.addEventListener('click', () => {
+        goTo(+d.dataset.idx);
+        clearInterval(timer);
+        timer = setInterval(next, 3000);
+      }));
+
+      timer = setInterval(next, 5000);
+    })();
+
     /* ── Carousel de depoimentos ── */
     (function () {
       const track   = document.getElementById('depoTrack');
